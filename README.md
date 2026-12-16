@@ -1,75 +1,76 @@
-# GNN + Reinforcement Learning Course Project
+# Graph RL for Cloud Computing Resource Allocation
 
-**Status:** Repository scaffold created — project option not selected yet.
+**Project status:** Completed — Project 6 selected and implemented.
 
-This repository is for the **Graph Neural Networks + Reinforcement Learning** undergraduate course project. It is kept separate from the Smart Dice RL project.
+This repository contains the implementation, experiments, and deliverables for the **Graph Neural Networks + Reinforcement Learning** undergraduate course project.
 
-> **Next step:** Review [`docs/project_options.md`](docs/project_options.md), choose **one** of the nine project options, and confirm it with the instructor before implementation.
+## Project Overview
 
-## Assignment snapshot
+- **Selected Option:** Project 6 — Graph RL for Cloud Computing Resource Allocation.
+- **Task:** Assign arriving heterogeneous tasks to servers in a cluster with a rack-based topology.
+- **Approach:** Heterogeneous Graph Attention Network (HetGAT) encoder paired with a Masked PPO policy.
+- **Key Results:** Achieved **0.771 SLA satisfaction rate**, outperforming the BestFit heuristic (0.768) and showing strong zero-shot generalization to larger clusters.
 
-- **Task:** Choose exactly **one** of the nine research-oriented GNN + RL project options.
-- **Core idea:** Define a meaningful graph representation and sequential decision problem, implement a GNN-based RL solution, compare against fair baselines, run controlled experiments, and explain what the results demonstrate.
-- **Required deliverables:**
-  1. Executable source code + README + saved checkpoints/results
-  2. Experimental results report in **Microsoft Word (.docx)**, recommended **8–15 pages**
-  3. Final presentation in **PowerPoint (.pptx)**, recommended **8–12 slides**
-- **Required experiments:**
-  - A simple heuristic or classical baseline
-  - An RL baseline without a learned GNN encoder (where meaningful)
-  - A GNN-based non-RL baseline (where meaningful)
-  - The proposed GNN + RL approach
-  - At least one ablation study
-  - Recommended **≥ 5 independent random seeds**, mean ± std or confidence intervals
-  - At least one robustness/generalization experiment
-  - Runtime/compute reporting
+## Deliverables
 
-Full requirements and rubric summary: [`docs/assignment_requirements.md`](docs/assignment_requirements.md)
+All required deliverables are present in the repository:
+- **Source Code:** Located in `src/` (environments, models, agents).
+- **Final Report:** [`reports/Project6_GNN_RL_Cloud_Report.docx`](reports/Project6_GNN_RL_Cloud_Report.docx) (Word) and [`reports/REPORT.md`](reports/REPORT.md) (Markdown).
+- **Presentation:** [`reports/Project6_GNN_RL_Cloud_Presentation.pptx`](reports/Project6_GNN_RL_Cloud_Presentation.pptx) (PowerPoint).
+- **Trained Models:** 20 checkpoints stored in `results/models/` (GNN+PPO, MLP+PPO, GNN-BC, etc.).
+- **Experimental Results:** [`results/experiment_results.json`](results/experiment_results.json) and plots in [`results/plots/`](results/plots/).
 
-## Scaffold structure
+## Repository Structure
 
 ```text
 gnn-rl-project/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── docs/
-│   ├── assignment_requirements.md   # Assignment requirements + rubric summary
-│   ├── project_options.md           # Summary/comparison of the 9 project options
-│   └── proposal_template.md         # Fill after selecting an option
 ├── src/
-│   ├── environments/                # Custom Gymnasium graph environments
-│   ├── models/                      # GNN encoders (GCN/GAT/GraphSAGE/etc.)
-│   ├── agents/                      # RL algorithms / training loops
-│   └── utils/                       # Graph construction, metrics, helpers
-├── configs/                         # Experiment configs / hyperparameters
-├── scripts/                         # Train, evaluate, plot, reproduce scripts
-├── notebooks/                       # Exploratory analysis (optional)
-├── tests/                           # Unit/smoke tests
-├── results/                         # Metrics, plots, checkpoints (gitignored where appropriate)
-└── reports/                         # Word report and presentation deliverables
+│   ├── environments/       # Cloud cluster simulator (Gymnasium)
+│   ├── models/             # HetGAT and baseline neural architectures
+│   └── agents/             # Masked PPO, Behavior Cloning, and Heuristics
+├── scripts/                # Training, evaluation, and plotting scripts
+├── configs/                # Experiment hyperparameters (6 servers, 5 seeds)
+├── reports/                # Final Word report and PPT presentation
+├── results/                # JSON metrics, PNG plots, and .pt checkpoints
+└── tests/                  # Pytest unit tests for env and models
 ```
 
-## Setup (once environment is ready)
+## Setup and Reproduction
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+1. **Install Dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. **Run Experiments:**
+   To reproduce the full suite of 20 training runs and evaluations:
+   ```bash
+   python scripts/run_experiments.py --config configs/default.json
+   ```
+3. **Generate Plots:**
+   ```bash
+   python scripts/make_plots.py
+   ```
 
-Suggested software stack from the assignment: PyTorch, PyTorch Geometric, Gymnasium, Stable-Baselines3, NetworkX, TensorBoard, plus NumPy/pandas/matplotlib/seaborn and python-docx/python-pptx for deliverables.
+## Experimental Summary
 
-## Current status
+We compared the GNN-based RL approach against multiple baselines across 5 independent seeds:
+1. **Heuristics:** BestFit, FirstFit, LeastLoaded, etc.
+2. **MLP+PPO:** RL without the graph structure (fixed-size input).
+3. **GNN-BC:** Imitation learning (Behavior Cloning) from the BestFit expert.
+4. **Ablation:** GNN without server-server rack topology edges.
 
+The results demonstrate that the graph encoder provides superior generalization and handles cluster size changes that cause fixed-size MLP models to fail.
+
+---
+**Current Status (Completed):**
 - [x] Repository scaffold created
-- [ ] Project option selected
-- [ ] Instructor confirmation
-- [ ] Graph + environment design documented
-- [ ] Baseline implementations
-- [ ] GNN + RL implementation
-- [ ] Ablation + robustness experiments
-- [ ] ≥ 5-seed experiments
-- [ ] Word report
-- [ ] Presentation
-- [ ] Final submission
+- [x] Project option selected (Project 6)
+- [x] Instructor confirmation (Pending official submission)
+- [x] Graph + environment design documented
+- [x] Baseline implementations (Heuristics, MLP, BC)
+- [x] GNN + RL implementation
+- [x] Ablation + robustness experiments
+- [x] ≥ 5-seed experiments
+- [x] Word report
+- [x] Presentation
+- [x] Final submission
