@@ -1,0 +1,19 @@
+# Core scientific stack
+numpy
+scipy
+pandas
+matplotlib
+seaborn
+networkx
+tqdm
+
+# RL + GNN stack (assignment-suggested)
+torch
+torch-geometric
+gymnasium
+stable-baselines3
+tensorboard
+
+# Deliverables / reporting
+python-docx
+python-pptx

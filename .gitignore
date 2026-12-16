@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Experiment outputs (keep directory placeholders)
+results/*
+!results/.gitkeep
+
+# Large datasets / checkpoints
+data/raw/
+*.zip
+*.pt
+*.pth
+*.ckpt
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# LibreOffice lock files
+.~lock.*
