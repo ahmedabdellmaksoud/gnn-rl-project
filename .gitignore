@@ -26,3 +26,6 @@ data/raw/
 
 # LibreOffice lock files
 .~lock.*
+
+# Test cache
+.pytest_cache/

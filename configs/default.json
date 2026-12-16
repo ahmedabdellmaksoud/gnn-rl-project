@@ -1,0 +1,47 @@
+{
+  "environment": {
+    "num_servers": 6,
+    "num_racks": 2,
+    "num_arrivals": 50,
+    "max_steps": 90,
+    "max_queue": 10,
+    "small_server": [8, 16],
+    "large_server": [16, 32]
+  },
+  "training": {
+    "seeds": [0, 1, 2, 3, 4],
+    "total_timesteps": 24576,
+    "rollout_steps": 2048,
+    "update_epochs": 8,
+    "minibatch_size": 128,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_coef": 0.2,
+    "value_coef": 0.5,
+    "entropy_coef": 0.01,
+    "lr": 0.0001,
+    "max_grad_norm": 0.5,
+    "hidden_dim": 64,
+    "num_layers": 2,
+    "num_heads": 2
+  },
+  "evaluation": {
+    "eval_seeds_start": 90000,
+    "eval_episodes": 40,
+    "eval_episodes_during": 5,
+    "eval_interval_steps": 4096,
+    "robust_eval_episodes": 20
+  },
+  "bc": {
+    "expert_episodes": 50,
+    "epochs": 15,
+    "batch_size": 128,
+    "lr": 0.001,
+    "expert": "BestFit"
+  },
+  "robustness": {
+    "stress_duration_scale": 1.25,
+    "stress_deadline_slack_scale": 0.85,
+    "unseen_num_servers": 8
+  }
+}
