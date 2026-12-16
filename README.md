@@ -61,16 +61,3 @@ We compared the GNN-based RL approach against multiple baselines across 5 indepe
 
 The results demonstrate that the graph encoder provides superior generalization and handles cluster size changes that cause fixed-size MLP models to fail.
 
----
-**Current Status (Completed):**
-- [x] Repository scaffold created
-- [x] Project option selected (Project 6)
-- [x] Instructor confirmation (Pending official submission)
-- [x] Graph + environment design documented
-- [x] Baseline implementations (Heuristics, MLP, BC)
-- [x] GNN + RL implementation
-- [x] Ablation + robustness experiments
-- [x] ≥ 5-seed experiments
-- [x] Word report
-- [x] Presentation
-- [x] Final submission
